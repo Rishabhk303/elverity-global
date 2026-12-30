@@ -1,0 +1,14 @@
+# Live-reload development:
+#   docker compose -f compose.yaml -f compose.dev.yaml up --build
+services:
+  app:
+    build:
+      target: dev
+    environment:
+      NODE_ENV: development
+      WATCHPACK_POLLING: "true"
+    healthcheck:
+      disable: true
+    volumes:
+      - ./src:/app/src
+      - ./public:/app/public

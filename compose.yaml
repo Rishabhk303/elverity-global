@@ -1,0 +1,38 @@
+# Elverity Global website. Independent of any other Compose project on this machine.
+name: elverity-global
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: elverity
+      POSTGRES_USER: elverity
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U elverity -d elverity"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    # No published port: only the app container can reach the database.
+
+  app:
+    build:
+      context: .
+      target: app
+      args:
+        SITE_URL: ${SITE_URL:-http://localhost:3000}
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATABASE_URL: postgres://elverity:${POSTGRES_PASSWORD}@db:5432/elverity
+    ports:
+      - "127.0.0.1:${APP_PORT:-3000}:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  db_data:

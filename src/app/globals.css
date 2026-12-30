@@ -1,0 +1,47 @@
+@import "tailwindcss";
+@import "@fontsource-variable/manrope";
+
+@theme {
+  --font-sans: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
+  /* Brand palette */
+  --color-canvas: #f8faf8;
+  --color-sage: #ddebdd;
+  --color-sage-deep: #cbdfcb;
+  --color-mist: #e4eef2;
+  --color-cream: #f3efe8;
+  --color-brown: #b69a7d;      /* accents and rules only: too pale for small text */
+  --color-brown-ink: #7d644a;  /* readable version for small text */
+  --color-ink: #26352e;
+  --color-ink-hover: #34483f;
+  --color-muted: #65736c;      /* secondary text on white */
+  --color-soft: #4a5a52;       /* secondary text on tinted panels */
+  --color-line: #dfe6e0;
+  --color-field: #87948d;      /* input borders, 3:1 on white */
+  --color-danger: #9c3a2e;
+  --shadow-card: 0 1px 2px rgb(38 53 46 / 0.04), 0 10px 30px -14px rgb(38 53 46 / 0.14);
+  --radius-card: 1rem;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 6rem; -webkit-text-size-adjust: 100%; }
+  body { @apply bg-canvas text-ink font-sans antialiased; font-weight: 450; }
+  h1, h2, h3 { @apply font-semibold tracking-[-0.025em] text-balance; }
+  p { @apply text-pretty; }
+  :focus-visible { outline: 2px solid var(--color-ink); outline-offset: 3px; border-radius: 4px; }
+  button:not(:disabled), summary { cursor: pointer; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, ::before, ::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  }
+}
+
+@utility wrap { @apply mx-auto w-full max-w-[1280px] px-5 sm:px-8 lg:px-12; }
+/* Left half of a full-width split: text lines up with .wrap, image runs to the edge. */
+@utility wrap-half { @apply w-full px-5 sm:px-8 lg:pr-12; @variant lg { padding-left: max(3rem, calc((100vw - 1280px) / 2 + 3rem)); } }
+@utility h-display { @apply text-[2.5rem] leading-[1.06] sm:text-[3.25rem] xl:text-[3.75rem] tracking-[-0.035em]; }
+@utility h-section { @apply text-[1.875rem] leading-[1.15] sm:text-[2.5rem]; }
+@utility lead { @apply text-lg leading-relaxed text-muted; }
+@utility field {
+  @apply block w-full rounded-lg border border-field bg-white px-3.5 py-3 text-base text-ink placeholder:text-muted;
+  &[aria-invalid="true"] { @apply border-danger; }
+}
