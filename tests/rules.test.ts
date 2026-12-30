@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 vi.mock("server-only", () => ({}));
 import { existsSync } from "node:fs";
 import { baseDomain, businessKeys, companyKey, isFreeEmail, normaliseWebsite, reviewFlags } from "@/lib/business";
@@ -7,6 +7,8 @@ import { allowedTransitions } from "@/lib/status";
 import { toDraftOrderInput } from "@/lib/shopify";
 import { hashPassword } from "../scripts/password.mjs";
 import { verifyPassword } from "@/lib/password";
+import { siteUrl } from "@/config/site";
+import { clientIp } from "@/lib/rate-limit";
 import { categories, products, productImage } from "@/data/catalogue";
 
 const items = (...q: [string, number][]) => ({ items: q.map(([slug, quantity]) => ({ slug, quantity })) });
@@ -65,5 +67,26 @@ describe("passwords and catalogue", () => {
     expect(new Set(products.map((p) => p.slug)).size).toBe(products.length);
     for (const p of products) { expect(categories.some((c) => c.slug === p.category && c.status === "available")).toBe(true); expect(existsSync(`public${productImage(p.slug)}`), p.slug).toBe(true); }
     for (const c of categories) expect(existsSync(`public${c.image}`), c.slug).toBe(true);
+  });
+});
+
+describe("hosting", () => {
+  afterEach(() => { vi.unstubAllEnvs(); vi.unstubAllGlobals(); });
+  const forged = new Headers({ "x-forwarded-for": "6.6.6.6" });
+  it("uses Netlify's own visitor address over a forged header", () => {
+    vi.stubGlobal("Netlify", { context: { ip: "203.0.113.7" } });
+    expect(clientIp(forged)).toBe("203.0.113.7");
+  });
+  it("ignores forwarded headers without a trusted proxy", () => {
+    vi.stubEnv("TRUST_PROXY", "false");
+    expect(clientIp(forged)).toBeNull();
+  });
+  it("prefers SITE_URL, then Netlify's address, and ignores a stray URL elsewhere", () => {
+    vi.stubEnv("SITE_URL", ""); vi.stubEnv("SITE_ID", ""); vi.stubEnv("URL", "https://demo.netlify.app/");
+    expect(siteUrl()).toBe("http://localhost:3000");
+    vi.stubEnv("SITE_ID", "x");
+    expect(siteUrl()).toBe("https://demo.netlify.app");
+    vi.stubEnv("SITE_URL", "https://www.example.com");
+    expect(siteUrl()).toBe("https://www.example.com");
   });
 });

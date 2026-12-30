@@ -30,7 +30,11 @@ docker compose exec -T db pg_dump -U elverity -Fc elverity > elverity-$(date +%F
 
 Schedule it daily, store copies off the server, and test a restore with `pg_restore`. The files contain customer details, so protect them.
 
-## Managed hosting instead
+## Netlify instead
+
+See [NETLIFY.md](NETLIFY.md).
+
+## Other managed hosting
 
 The app also runs on hosts that build a Dockerfile, with a managed PostgreSQL database. Set `DATABASE_URL` and the variables above.
 

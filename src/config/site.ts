@@ -23,5 +23,8 @@ export const site = {
 
 export const sampleRules = { maxProducts: 3, maxPieces: 50, defaultQuantity: 10 } as const;
 
+/** Netlify sets SITE_ID and URL (the site's main address) for builds and at runtime. */
+const netlifyUrl = () => (process.env.SITE_ID ? process.env.URL : undefined);
+
 /** Server-side only: the public address used in links, sitemap and Open Graph tags. */
-export const siteUrl = () => (process.env.SITE_URL || "http://localhost:3000").replace(/\/+$/, "");
+export const siteUrl = () => (process.env.SITE_URL || netlifyUrl() || "http://localhost:3000").replace(/\/+$/, "");

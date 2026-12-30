@@ -1,0 +1,12 @@
+# Netlify build settings. Secrets never go here: add them in Netlify's
+# Environment variables page. See docs/NETLIFY.md.
+[build]
+  command = "npm run build"
+  publish = ".next"
+  # Exit 0 cancels a build. Only the production branch is published, so previews
+  # never touch the live database or use up the monthly credits.
+  ignore = '[ "$CONTEXT" != "production" ]'
+
+[build.environment]
+  NODE_VERSION = "24"
+  NEXT_TELEMETRY_DISABLED = "1"

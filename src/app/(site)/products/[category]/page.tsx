@@ -7,7 +7,6 @@ import { availableCategories, getCategory, productsIn } from "@/data/catalogue";
 import { pageMeta } from "@/lib/seo";
 
 type Props = { params: Promise<{ category: string }> };
-export const dynamicParams = false;
 export const generateStaticParams = () => availableCategories.map((c) => ({ category: c.slug }));
 export async function generateMetadata({ params }: Props) {
   const c = getCategory((await params).category);

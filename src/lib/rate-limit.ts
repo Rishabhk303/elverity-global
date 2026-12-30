@@ -17,8 +17,13 @@ export async function withinLimit(scope: string, id: string, limit: number, minu
   return row.count <= limit;
 }
 
-/** The client address, or null when no trusted proxy supplies one (the header is forgeable otherwise). */
+type NetlifyGlobal = { Netlify?: { context?: { ip?: string } | null } };
+
+/** The client address, or null when no trusted source supplies one (the header is forgeable otherwise). */
 export function clientIp(headers: Headers): string | null {
+  // On Netlify the platform reports the address itself, so forwarded headers aren't needed.
+  const netlifyIp = (globalThis as NetlifyGlobal).Netlify?.context?.ip;
+  if (netlifyIp) return netlifyIp;
   if (process.env.TRUST_PROXY !== "true") return null;
   return headers.get("x-forwarded-for")?.split(",").pop()?.trim() || null;
 }

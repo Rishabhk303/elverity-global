@@ -4,7 +4,13 @@ import { Pool, type PoolClient, type QueryResultRow } from "pg";
 const g = globalThis as unknown as { __pool?: Pool };
 const pool = () => {
   if (!g.__pool) {
-    g.__pool = new Pool({ connectionString: process.env.DATABASE_URL, max: 10, connectionTimeoutMillis: 5000 });
+    g.__pool = new Pool({
+      connectionString: process.env.DATABASE_URL,
+      // Serverless hosts run many small copies of the app, so each keeps few connections.
+      max: process.env.SITE_ID ? 3 : 10,
+      // Long enough for a sleeping hosted database to wake up.
+      connectionTimeoutMillis: 10_000,
+    });
     g.__pool.on("error", (e) => console.error("Database connection error:", e.message));
   }
   return g.__pool;

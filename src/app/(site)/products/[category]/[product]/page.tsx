@@ -8,7 +8,6 @@ import { getCategory, getProduct, productHref, productImage, products, productsI
 import { pageMeta } from "@/lib/seo";
 
 type Props = { params: Promise<{ category: string; product: string }> };
-export const dynamicParams = false;
 export const generateStaticParams = () => products.map((p) => ({ category: p.category, product: p.slug }));
 export async function generateMetadata({ params }: Props) {
   const p = getProduct((await params).product);
