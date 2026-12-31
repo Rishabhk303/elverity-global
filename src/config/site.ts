@@ -22,10 +22,13 @@ export const site = {
 } as const;
 
 /**
- * Demo mode, for showing the site without a database: forms send and save nothing, the dashboard is off,
- * and search engines are asked not to list it. Fixed when the site is built, so changing it needs a rebuild.
+ * NEXT_PUBLIC_DEMO_MODE, for showing the site before launch. Fixed when the site is built, so changing it needs a rebuild.
+ *   "true": no database; forms send and save nothing and the dashboard is off.
+ *   "test": everything works, with a notice that this is a test website.
+ * Both ask search engines not to list the site.
  */
 export const isDemo = process.env.NEXT_PUBLIC_DEMO_MODE === "true";
+export const isTest = process.env.NEXT_PUBLIC_DEMO_MODE === "test";
 
 export const sampleRules = { maxProducts: 3, maxPieces: 50, defaultQuantity: 10 } as const;
 

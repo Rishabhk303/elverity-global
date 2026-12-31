@@ -1,9 +1,9 @@
-// Applies db/migrations/*.sql once each, in name order.
+// Applies db/migrations/*.sql once each, in name order. Needs a direct connection: the lock below doesn't survive a pooler.
 import { readdir, readFile } from "node:fs/promises";
 import pg from "pg";
 
 const dir = new URL("../db/migrations/", import.meta.url);
-const client = new pg.Client({ connectionString: process.env.DATABASE_URL });
+const client = new pg.Client({ connectionString: process.env.DATABASE_URL_UNPOOLED || process.env.DATABASE_URL });
 await client.connect();
 try {
   await client.query("SELECT pg_advisory_lock(727001)");

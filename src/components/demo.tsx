@@ -1,7 +1,12 @@
 import type { Ref } from "react";
-import { isDemo } from "@/config/site";
+import { isDemo, isTest } from "@/config/site";
 
-export const DemoBanner = () => isDemo && <p className="bg-ink px-5 py-2.5 text-center text-sm text-white">Demo website. Forms don&apos;t send or save anything.</p>;
+export const DemoBanner = () =>
+  (isDemo || isTest) && (
+    <p className="bg-ink px-5 py-2.5 text-center text-sm text-white">
+      {isDemo ? "Demo website. Forms don't send or save anything." : "Test website. Forms save what you enter so our team can try them. No samples will be sent."}
+    </p>
+  );
 
 export const DemoDone = ({ ref }: { ref: Ref<HTMLHeadingElement> }) => (
   <div className="rounded-card bg-sage/60 p-8 sm:p-14">

@@ -21,7 +21,7 @@ const config: NextConfig = {
   images: { formats: ["image/webp"] },
   async headers() {
     return [
-      ...(process.env.NEXT_PUBLIC_DEMO_MODE === "true" ? [{ source: "/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] }] : []),
+      ...(["true", "test"].includes(process.env.NEXT_PUBLIC_DEMO_MODE ?? "") ? [{ source: "/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] }] : []),
       {
         source: "/:path*",
         headers: [

@@ -78,8 +78,10 @@ describe("hosting", () => {
     expect(clientIp(forged)).toBe("203.0.113.7");
   });
   it("ignores forwarded headers without a trusted proxy", () => {
-    vi.stubEnv("TRUST_PROXY", "false");
+    vi.stubEnv("TRUST_PROXY", "false"); vi.stubEnv("VERCEL", "");
     expect(clientIp(forged)).toBeNull();
+    vi.stubEnv("VERCEL", "1"); // Vercel sets the header itself
+    expect(clientIp(new Headers({ "x-forwarded-for": "203.0.113.9" }))).toBe("203.0.113.9");
   });
   it("prefers SITE_URL, then the host's address, and ignores a stray URL elsewhere", () => {
     vi.stubEnv("SITE_URL", ""); vi.stubEnv("SITE_ID", ""); vi.stubEnv("URL", "https://demo.netlify.app/");

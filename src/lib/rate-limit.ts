@@ -24,6 +24,7 @@ export function clientIp(headers: Headers): string | null {
   // On Netlify the platform reports the address itself, so forwarded headers aren't needed.
   const netlifyIp = (globalThis as NetlifyGlobal).Netlify?.context?.ip;
   if (netlifyIp) return netlifyIp;
-  if (process.env.TRUST_PROXY !== "true") return null;
+  // Vercel overwrites x-forwarded-for, so visitors can't forge it there.
+  if (process.env.TRUST_PROXY !== "true" && !process.env.VERCEL) return null;
   return headers.get("x-forwarded-for")?.split(",").pop()?.trim() || null;
 }

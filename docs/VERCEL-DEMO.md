@@ -1,11 +1,26 @@
-# Demo on Vercel (free plan)
+# Demo and test site on Vercel (free plan)
 
-A copy of the site for showing to friends. It has no database, and forms don't send or save anything.
+`NEXT_PUBLIC_DEMO_MODE` in the project's settings decides what visitors get. A change needs a redeploy.
 
-- The project's `NEXT_PUBLIC_DEMO_MODE` variable is `true`. It takes effect when the site is built.
-- Search engines are asked not to list it, but anyone with the link can open it.
-- Vercel's free plan is for personal, non-commercial use. Before inviting real customers, move to a paid plan or see [RENDER.md](RENDER.md).
+| Value | Forms | Dashboard | Notice |
+|---|---|---|---|
+| `true` | Save nothing | Off | "Demo website" |
+| `test` | Save to the database | On | "Test website" |
+| empty | Save to the database | On | None: the real site |
 
-## Going live later
+Vercel's free plan is for personal, non-commercial use. Before inviting real customers, move to a paid plan or see [RENDER.md](RENDER.md).
 
-Remove `NEXT_PUBLIC_DEMO_MODE`, set `DATABASE_URL`, run the migrations and create an admin as described in [NETLIFY.md](NETLIFY.md) section 1, then redeploy and finish the "Before launch" list in [DEPLOYMENT.md](DEPLOYMENT.md).
+## Database
+
+1. In Vercel, add **Neon** to the project (Singapore region, free plan) and connect it to **Production** only.
+   It sets `DATABASE_URL` and `DATABASE_URL_UNPOOLED` itself.
+2. Add `SETUP_ADMIN_EMAIL` and `SETUP_ADMIN_PASSWORD` (at least 12 characters) as Secret variables for Production.
+3. Set `NEXT_PUBLIC_DEMO_MODE` to `test` for Production and redeploy.
+   `scripts/vercel-setup.mjs` creates the tables and the first admin. It never changes an existing account.
+4. Sign in at `/admin/login`, then delete the two `SETUP_` variables.
+
+New files in `db/migrations` are applied automatically on the next deploy. Other branches never touch the database.
+
+## Going live
+
+Leave `NEXT_PUBLIC_DEMO_MODE` empty, delete test records, redeploy, and finish the "Before launch" list in [DEPLOYMENT.md](DEPLOYMENT.md).

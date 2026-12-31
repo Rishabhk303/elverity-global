@@ -7,7 +7,7 @@ const pool = () => {
     g.__pool = new Pool({
       connectionString: process.env.DATABASE_URL,
       // Serverless hosts run many small copies of the app, so each keeps few connections.
-      max: process.env.SITE_ID ? 3 : 10,
+      max: process.env.SITE_ID || process.env.VERCEL ? 3 : 10,
       // Long enough for a sleeping hosted database to wake up.
       connectionTimeoutMillis: 10_000,
     });

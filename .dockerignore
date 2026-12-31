@@ -8,4 +8,5 @@ tools
 docs
 netlify.toml
 render.yaml
+vercel.json
 .netlify
