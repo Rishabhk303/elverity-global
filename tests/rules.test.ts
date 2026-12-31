@@ -81,11 +81,13 @@ describe("hosting", () => {
     vi.stubEnv("TRUST_PROXY", "false");
     expect(clientIp(forged)).toBeNull();
   });
-  it("prefers SITE_URL, then Netlify's address, and ignores a stray URL elsewhere", () => {
+  it("prefers SITE_URL, then the host's address, and ignores a stray URL elsewhere", () => {
     vi.stubEnv("SITE_URL", ""); vi.stubEnv("SITE_ID", ""); vi.stubEnv("URL", "https://demo.netlify.app/");
     expect(siteUrl()).toBe("http://localhost:3000");
     vi.stubEnv("SITE_ID", "x");
     expect(siteUrl()).toBe("https://demo.netlify.app");
+    vi.stubEnv("SITE_ID", ""); vi.stubEnv("RENDER_EXTERNAL_URL", "https://demo.onrender.com");
+    expect(siteUrl()).toBe("https://demo.onrender.com");
     vi.stubEnv("SITE_URL", "https://www.example.com");
     expect(siteUrl()).toBe("https://www.example.com");
   });

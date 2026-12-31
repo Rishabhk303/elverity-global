@@ -1,0 +1,14 @@
+# Render Blueprint. Secrets never go here: Render asks for them. See docs/RENDER.md.
+services:
+  - type: web
+    name: elverity-global
+    runtime: docker
+    plan: free
+    region: singapore # closest to India; cannot be changed later
+    branch: main
+    # Doesn't query the database, so checks neither keep it awake nor restart the site over a brief outage.
+    healthCheckPath: /robots.txt
+    autoDeployTrigger: commit
+    envVars:
+      - key: DATABASE_URL
+        sync: false

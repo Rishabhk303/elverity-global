@@ -30,9 +30,9 @@ docker compose exec -T db pg_dump -U elverity -Fc elverity > elverity-$(date +%F
 
 Schedule it daily, store copies off the server, and test a restore with `pg_restore`. The files contain customer details, so protect them.
 
-## Netlify instead
+## Render or Netlify instead
 
-See [NETLIFY.md](NETLIFY.md).
+See [RENDER.md](RENDER.md) or [NETLIFY.md](NETLIFY.md).
 
 ## Other managed hosting
 

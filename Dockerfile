@@ -13,8 +13,9 @@ CMD ["sh", "-c", "npm run typecheck && npm test"]
 
 FROM deps AS build
 COPY . .
-ARG SITE_URL=http://localhost:3000
-ENV SITE_URL=$SITE_URL NEXT_TELEMETRY_DISABLED=1
+ARG SITE_URL
+ARG RENDER_EXTERNAL_URL
+ENV SITE_URL=$SITE_URL RENDER_EXTERNAL_URL=$RENDER_EXTERNAL_URL NEXT_TELEMETRY_DISABLED=1
 RUN npm run build
 
 FROM node:24-alpine AS app
@@ -29,5 +30,5 @@ COPY --from=build --chown=node:node /app/db ./db
 COPY --from=build --chown=node:node /app/node_modules/pg ./node_modules/pg
 USER node
 EXPOSE 3000
-HEALTHCHECK --interval=15s --timeout=5s --start-period=20s CMD wget -qO- http://127.0.0.1:3000/api/health || exit 1
+HEALTHCHECK --interval=15s --timeout=5s --start-period=20s CMD wget -qO- http://127.0.0.1:$PORT/api/health || exit 1
 CMD ["sh", "-c", "node scripts/migrate.mjs && node server.js"]
