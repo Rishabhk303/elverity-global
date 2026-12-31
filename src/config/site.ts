@@ -21,10 +21,19 @@ export const site = {
   legal: { entityName: null as string | null, jurisdiction: null as string | null },
 } as const;
 
+/**
+ * Demo mode, for showing the site without a database: forms send and save nothing, the dashboard is off,
+ * and search engines are asked not to list it. Fixed when the site is built, so changing it needs a rebuild.
+ */
+export const isDemo = process.env.NEXT_PUBLIC_DEMO_MODE === "true";
+
 export const sampleRules = { maxProducts: 3, maxPieces: 50, defaultQuantity: 10 } as const;
 
-/** The address the host gives the site: Render sets RENDER_EXTERNAL_URL; Netlify sets SITE_ID and URL. */
-const hostUrl = () => process.env.RENDER_EXTERNAL_URL || (process.env.SITE_ID ? process.env.URL : undefined);
+/** The address the host gives the site. Vercel's has no https://; Netlify's URL counts only alongside SITE_ID. */
+const hostUrl = () => {
+  const { RENDER_EXTERNAL_URL, VERCEL_PROJECT_PRODUCTION_URL: vercel, SITE_ID, URL: netlify } = process.env;
+  return RENDER_EXTERNAL_URL || (vercel && `https://${vercel}`) || (SITE_ID ? netlify : undefined);
+};
 
 /** Server-side only: the public address used in links, sitemap and Open Graph tags. */
 export const siteUrl = () => (process.env.SITE_URL || hostUrl() || "http://localhost:3000").replace(/\/+$/, "");

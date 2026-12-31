@@ -1,9 +1,9 @@
 import "server-only";
 import { createHash, randomBytes } from "node:crypto";
 import { cookies } from "next/headers";
-import { redirect } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { cache } from "react";
-import { siteUrl } from "@/config/site";
+import { isDemo, siteUrl } from "@/config/site";
 import { query } from "./db";
 import { burnPasswordCheck, verifyPassword } from "./password";
 import type { Role } from "./status";
@@ -35,6 +35,7 @@ export async function signOut() {
 }
 
 export const currentUser = cache(async (): Promise<User | null> => {
+  if (isDemo) notFound(); // the dashboard is off
   const token = (await cookies()).get(COOKIE)?.value;
   if (!token) return null;
   const [u] = await query<User>(

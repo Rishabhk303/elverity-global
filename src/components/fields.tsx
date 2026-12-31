@@ -1,5 +1,6 @@
 "use client";
 import { type ComponentProps, useId } from "react";
+import { isDemo } from "@/config/site";
 import { countries } from "@/data/countries";
 
 type Wrap = { label: string; error?: string; hint?: React.ReactNode; optional?: boolean };
@@ -50,6 +51,7 @@ export const Honeypot = (p: ComponentProps<"input">) => (
 );
 
 export async function postForm(url: string, body: unknown): Promise<{ ok: boolean; message?: string; errors?: Record<string, string> }> {
+  if (isDemo) return { ok: true }; // nothing leaves the browser
   try {
     const res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
     return await res.json();

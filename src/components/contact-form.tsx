@@ -1,9 +1,11 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { isDemo } from "@/config/site";
 import { getProduct } from "@/data/catalogue";
 import { enquiryFields, enquirySubjects, type FieldErrors, fieldErrors } from "@/lib/schemas";
 import { Button } from "./button";
+import { DemoDone } from "./demo";
 import { CountryField, Honeypot, newKey, postForm, SelectField, TextArea, TextField } from "./fields";
 
 export function ContactForm({ productSlug, subject }: { productSlug: string; subject: string }) {
@@ -30,6 +32,7 @@ export function ContactForm({ productSlug, subject }: { productSlug: string; sub
     if (res.ok) return setState("done");
     setState("idle"); setMessage(res.message ?? ""); if (res.errors) show(res.errors);
   }
+  if (state === "done" && isDemo) return <DemoDone ref={done} />;
   if (state === "done") return <div className="rounded-card bg-sage/60 p-8 sm:p-12"><h2 ref={done} tabIndex={-1} className="h-section outline-none">Enquiry received</h2><p className="mt-4 text-lg leading-relaxed">Thank you, {f.name}. Our team will review your message and reply to {f.email}.</p></div>;
   return (
     <form onSubmit={submit} noValidate className="relative rounded-card border border-line bg-white p-5 shadow-card sm:p-10">

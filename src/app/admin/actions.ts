@@ -3,6 +3,7 @@ import { revalidatePath } from "next/cache";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { z } from "zod";
+import { isDemo } from "@/config/site";
 import { requireUser, signIn, signOut } from "@/lib/auth";
 import { query } from "@/lib/db";
 import { clientIp, withinLimit } from "@/lib/rate-limit";
@@ -26,6 +27,7 @@ async function run(id: string, fn: () => Promise<string>): Promise<Result> {
 }
 
 export async function loginAction(_: Result, f: FormData): Promise<Result> {
+  if (isDemo) return { error: "The dashboard is off in the demo." };
   const email = s(f, "email", 200).toLowerCase();
   const password = String(f.get("password") ?? "").slice(0, 200);
   const ip = clientIp(await headers());

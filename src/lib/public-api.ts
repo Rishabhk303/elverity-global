@@ -1,6 +1,6 @@
 import "server-only";
 import type { z } from "zod";
-import { siteUrl } from "@/config/site";
+import { isDemo, siteUrl } from "@/config/site";
 import { clientIp, withinLimit } from "./rate-limit";
 import { fieldErrors } from "./schemas";
 
@@ -11,6 +11,7 @@ const MAX_BODY = 32_000;
 export async function handleForm<S extends z.ZodType<{ email: string; nickname?: string }>>(
   req: Request, scope: string, schema: S, save: (data: z.output<S>) => Promise<void>,
 ): Promise<Response> {
+  if (isDemo) return fail(503, "This is a demo. Nothing was sent or saved.");
   try {
     const origin = req.headers.get("origin");
     const host = req.headers.get("host");

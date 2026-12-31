@@ -86,7 +86,9 @@ describe("hosting", () => {
     expect(siteUrl()).toBe("http://localhost:3000");
     vi.stubEnv("SITE_ID", "x");
     expect(siteUrl()).toBe("https://demo.netlify.app");
-    vi.stubEnv("SITE_ID", ""); vi.stubEnv("RENDER_EXTERNAL_URL", "https://demo.onrender.com");
+    vi.stubEnv("SITE_ID", ""); vi.stubEnv("VERCEL_PROJECT_PRODUCTION_URL", "demo.vercel.app");
+    expect(siteUrl()).toBe("https://demo.vercel.app");
+    vi.stubEnv("RENDER_EXTERNAL_URL", "https://demo.onrender.com");
     expect(siteUrl()).toBe("https://demo.onrender.com");
     vi.stubEnv("SITE_URL", "https://www.example.com");
     expect(siteUrl()).toBe("https://www.example.com");

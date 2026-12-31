@@ -2,11 +2,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { sampleRules } from "@/config/site";
+import { isDemo, sampleRules } from "@/config/site";
 import { availableCategories, getProduct, productImage, productsIn } from "@/data/catalogue";
 import { isFreeEmail } from "@/lib/business";
 import { businessStep, businessTypes, confirmStep, deliveryStep, type FieldErrors, fieldErrors, productStep, purposes, requirementStep } from "@/lib/schemas";
 import { Button } from "./button";
+import { DemoDone } from "./demo";
 import { CheckField, CountryField, Honeypot, newKey, postForm, SelectField, TextArea, TextField } from "./fields";
 import { type BoxItem, box, totalPieces, useSampleBox } from "./sample-box-store";
 
@@ -133,6 +134,7 @@ export function SampleForm({ focusCategory }: { focusCategory?: string }) {
     setStatus({ state: "idle", message: res.message });
   }
 
+  if (status.state === "done" && isDemo) return <DemoDone ref={heading} />;
   if (status.state === "done") {
     return (
       <div className="rounded-card border border-line bg-sage/60 p-8 sm:p-14">

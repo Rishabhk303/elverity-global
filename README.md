@@ -83,6 +83,7 @@ Fill in the SMTP settings in `.env` and restart. Until then each email is record
 ## More
 
 - [Deployment](docs/DEPLOYMENT.md)
+- [Demo on Vercel](docs/VERCEL-DEMO.md)
 - [Hosting on Render](docs/RENDER.md)
 - [Hosting on Netlify](docs/NETLIFY.md)
 - [Testing checklist](docs/TESTING.md)
