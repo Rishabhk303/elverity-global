@@ -5,7 +5,7 @@
 | Value | Forms | Dashboard | Notice |
 |---|---|---|---|
 | `true` | Save nothing | Off | "Demo website" |
-| `test` | Save to the database | On | "Test website" |
+| `test` | Save to the database | On | None, but hidden from search engines |
 | empty | Save to the database | On | None: the real site |
 
 Vercel's free plan is for personal, non-commercial use. Before inviting real customers, move to a paid plan or see [RENDER.md](RENDER.md).

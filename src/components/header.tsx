@@ -35,8 +35,8 @@ export function Header() {
       <a href="#main" className="sr-only z-[60] rounded-full bg-ink px-5 py-3 font-semibold text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3">Skip to content</a>
       <header className="sticky top-0 z-40 border-b border-line bg-canvas/95 backdrop-blur">
         <div className="wrap flex h-20 items-center justify-between gap-6">
-          <Link href="/" aria-label={`${site.name} home`}><Wordmark /></Link>
-          <nav aria-label="Main" className="hidden items-center gap-8 lg:flex">
+          <Link href="/" aria-label={`${site.name} home`} className="shrink-0"><Wordmark /></Link>
+          <nav aria-label="Main" className="hidden items-center gap-5 whitespace-nowrap lg:flex xl:gap-8">
             {nav.map(([label, href]) => (
               <Link key={href} href={href} aria-current={active(href) ? "page" : undefined} className="border-b-2 border-transparent py-2 text-[0.9375rem] font-medium transition-colors hover:border-line aria-[current]:border-brown">{label}</Link>
             ))}
